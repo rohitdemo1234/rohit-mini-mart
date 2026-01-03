@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Cart</title>
+</head>
+<body>
+
+
+
+<h2>My Cart</h2>
+
+{% for item in cart_items %}
+    <div>
+        <p>{{ item.product.name }}</p>
+        <p>₹ {{ item.product.price }}</p>
+
+        <a href="{% url 'minus_cart' item.product.id %}"> - </a>
+        {{ item.qty }}
+        <a href="{% url 'plus_cart' item.product.id %}"> + </a>
+
+        <a href="{% url 'remove_cart' item.product.id %}"> Remove </a>
+    </div>
+    <hr>
+{% empty %}
+    <p>Cart is empty</p>
+{% endfor %}
+
+<a href="/">Back to Home</a>
+
+
+</body>
+</html>

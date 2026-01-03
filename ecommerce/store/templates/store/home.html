@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rohit Mini Mart</title>
+    <link rel="stylesheet" href="{% static 'store/style.css' %}">
+</head>
+<body>
+
+<h1>Rohit Mini Mart</h1>
+
+<div class="products">
+    {% for product in products %}
+        <div class="card">
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            <h3>{{ product.name }}</h3>
+            <p>₹ {{ product.price }}</p>
+            <a href="{% url 'add_to_cart' product.id %}">Add to Cart</a>
+
+</a>
+
+            
+        </div>
+    {% endfor %}
+</div>
+
+</body>
+</html>
